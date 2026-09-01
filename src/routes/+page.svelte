@@ -24,7 +24,6 @@
         >🌏 reinier.nz</a
       >
       • <a href="https://www.linkedin.com/in/rjkip/">💼 in/rjkip</a>
-      • <a href="https://twitter.com/rjkip">🐦 @rjkip</a>
     </p>
   </footer>
 </main>
