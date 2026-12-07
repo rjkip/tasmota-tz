@@ -49,8 +49,9 @@
     Other products by
     <a
       href="https://reinier.nz/?utm_source=tasmotatimezone.com&utm_medium=referral&utm_content=footer"
-      >reinier.nz</a
     >
+      reinier.nz
+    </a>
   </p>
   <ul class="products">
     {#each products as { name, tagline, url, logo }}

@@ -67,8 +67,10 @@
   <button
     class="geolocate-navigator"
     onclick={initiateBrowserGeolocation}
-    class:geolocating={geolocatingButton}>🛰️</button
+    class:geolocating={geolocatingButton}
   >
+    🛰️
+  </button>
   <div class="autocomplete" use:onClickOutside={() => (geolocationResults = null)}>
     <input
       type="search"
