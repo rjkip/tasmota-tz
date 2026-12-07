@@ -18,12 +18,32 @@
 
   <footer>
     <p>
-      Created by<br />
+      Created by
       <a
         href="https://reinier.nz/?utm_source=tasmotatimezone.com&utm_medium=referral&utm_content=footer"
-        >🌏 reinier.nz</a
+        >reinier.nz</a
       >
-      • <a href="https://www.linkedin.com/in/rjkip/">💼 in/rjkip</a>
+    </p>
+    <p>
+      <a
+        href="https://getbacksoon.com/?utm_source=tasmotatimezone.com&utm_medium=referral&utm_content=footer"
+        >Back Soon</a
+      >
+      •
+      <a
+        href="https://automagical.work/calendar-plus?utm_source=tasmotatimezone.com&utm_medium=referral&utm_content=footer"
+        >Calendar Plus</a
+      >
+      •
+      <a
+        href="https://automagical.work/automato?utm_source=tasmotatimezone.com&utm_medium=referral&utm_content=footer"
+        >Automato</a
+      >
+      •
+      <a
+        href="https://southernescapetours.co.nz/?utm_source=tasmotatimezone.com&utm_medium=referral&utm_content=footer"
+        >Southern Escape Tours</a
+      >
     </p>
   </footer>
 </main>
