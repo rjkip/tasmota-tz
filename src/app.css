@@ -4,6 +4,16 @@ html {
   --input-min-size: 42px;
 }
 
+/* Column layout so the footer can sit at the bottom of short pages */
+body {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0 8px;
+}
+
 body,
 input {
   font-family: 'Schibsted Grotesk', sans-serif;
