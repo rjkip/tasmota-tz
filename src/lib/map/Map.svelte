@@ -1,7 +1,7 @@
 <script>
   import { browser } from '$app/environment';
   import { createEventDispatcher, onMount } from 'svelte';
-  import { reportEventOnce } from '$lib/plausible.js';
+  import { reportEventOnce } from '$lib/events.js';
 
   export let marker,
     markerThrobbing = false;

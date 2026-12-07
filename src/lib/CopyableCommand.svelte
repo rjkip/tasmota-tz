@@ -1,5 +1,5 @@
 <script>
-  import { reportEventOnce } from '$lib/plausible.js';
+  import { reportEventOnce } from '$lib/events.js';
   import { createEventDispatcher } from 'svelte';
 
   const dispatch = createEventDispatcher();

@@ -3,7 +3,7 @@
   import { debounce } from 'lodash/function.js';
   import { createEventDispatcher } from 'svelte';
   import { onClickOutside } from './actions.js';
-  import { reportEventOnce } from '$lib/plausible.js';
+  import { reportEventOnce } from '$lib/events.js';
 
   const dispatch = createEventDispatcher();
 
