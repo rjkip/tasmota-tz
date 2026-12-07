@@ -1,6 +1,5 @@
 <script>
   import GeolocatingMap from './map/GeolocatingMap.svelte';
-  import SupportProject from './SupportProject.svelte';
   import TimeZoneCommand from './TimeZoneCommand.svelte';
   import TimeZoneSelector from './TimeZoneSelector.svelte';
 
@@ -22,9 +21,7 @@
     latLngSelectedOnce = true;
   }
 
-  let copied = $state(false);
   function onCopy() {
-    copied = true;
     sectionCommand.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 </script>
@@ -48,12 +45,6 @@
       <TimeZoneCommand timeZone={selectedTimeZone} {latLng} oncopied={onCopy} />
     {/if}
   </section>
-
-  {#if copied}
-    <section class="enabled">
-      <SupportProject />
-    </section>
-  {/if}
 </div>
 
 <style>
