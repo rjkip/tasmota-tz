@@ -1,0 +1,7 @@
+alias gap="git add --patch"
+alias aure='git rebase -i --autostash --autosquash'
+alias utc='date -u --iso-8601=seconds'
+alias grecon='git rebase --continue'
+alias tf=terraform
+alias gti=git
+alias p=pnpm

@@ -1,5 +1,5 @@
 <script>
-  import { reportEventOnce } from '$lib/plausible.js';
+  import { reportEventOnce } from '$lib/events.js';
 </script>
 
 <h2>💖 Support the project</h2>
