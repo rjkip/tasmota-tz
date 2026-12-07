@@ -1,16 +1,21 @@
 <script>
   import SearchControl from './SearchControl.svelte';
   import Map from './Map.svelte';
-  import { createEventDispatcher } from 'svelte';
   import { reverseGeocodeCountry } from '../nominatim.js';
 
-  const dispatch = createEventDispatcher();
+  /**
+   * @typedef {Object} Props
+   * @property {boolean} [tall]
+   * @property {() => void} [onlocating]
+   * @property {(located: { latLng: any, countryIso: string | null }) => void} [onlocated]
+   */
 
-  export let tall = true;
+  /** @type {Props} */
+  let { tall = true, onlocating, onlocated } = $props();
 
-  let marker,
-    geolocating = false,
-    searchQuery;
+  let marker = $state(),
+    geolocating = $state(false),
+    searchQuery = $state('');
 
   async function resolveAndDispatch(latLng) {
     marker = latLng;
@@ -18,7 +23,7 @@
     let countryIso = null;
     try {
       geolocating = true;
-      dispatch('locating');
+      onlocating?.();
       const result = await reverseGeocodeCountry(latLng);
       countryIso = result.countryIso;
       searchQuery = result.displayName;
@@ -28,25 +33,18 @@
       geolocating = false;
     }
 
-    dispatch('located', { latLng, countryIso });
+    onlocated?.({ latLng, countryIso });
   }
 </script>
 
 <div class="layers" class:tall>
   <div class="controls-layer">
     <div class="search-control">
-      <SearchControl
-        bind:query={searchQuery}
-        on:location={(event) => resolveAndDispatch(event.detail.latLng)}
-      />
+      <SearchControl bind:query={searchQuery} onlocation={(latLng) => resolveAndDispatch(latLng)} />
     </div>
   </div>
   <div class="map-layer">
-    <Map
-      {marker}
-      markerThrobbing={geolocating}
-      on:click={(event) => resolveAndDispatch(event.detail.latLng)}
-    />
+    <Map {marker} markerThrobbing={geolocating} onclick={(latLng) => resolveAndDispatch(latLng)} />
   </div>
 </div>
 

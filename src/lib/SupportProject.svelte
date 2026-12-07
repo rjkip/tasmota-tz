@@ -10,10 +10,10 @@
     <p>
       <a
         href="https://ko-fi.com/D1D8K5VHY/?hidefeed=true"
-        on:click={() => reportEventOnce('donate')}
+        onclick={() => reportEventOnce('donate')}
         target="_blank"
       >
-        Buy me a coffee!<span />
+        Buy me a coffee!<span></span>
       </a>
     </p>
   </div>

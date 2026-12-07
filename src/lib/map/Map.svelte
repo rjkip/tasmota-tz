@@ -1,13 +1,21 @@
 <script>
   import { browser } from '$app/environment';
-  import { createEventDispatcher, onMount } from 'svelte';
+  import { onMount } from 'svelte';
   import { reportEventOnce } from '$lib/events.js';
 
-  export let marker,
-    markerThrobbing = false;
-  let mountPoint, map, markerObj;
+  /**
+   * @typedef {Object} Props
+   * @property {any} marker
+   * @property {boolean} [markerThrobbing]
+   * @property {(latLng: any) => void} [onclick]
+   */
 
-  let dispatch = createEventDispatcher();
+  /** @type {Props} */
+  let { marker, markerThrobbing = false, onclick } = $props();
+  // Leaflet objects must not be deeply proxied; markerObj is only bookkeeping, not reactive
+  let mountPoint = $state(),
+    map = $state.raw(),
+    markerObj;
 
   onMount(async () => {
     if (!browser) return;
@@ -31,7 +39,7 @@
     map.on('click', (event) => {
       if (event.originalEvent.detail === 1) {
         reportEventOnce('geolocation/map-select');
-        dispatch('click', { latLng: event.latlng });
+        onclick?.(event.latlng);
       }
     });
 
@@ -49,15 +57,17 @@
     };
   });
 
-  $: if (map && marker) {
-    if (markerObj) markerObj.remove();
-    markerObj = L.marker(marker).addTo(map);
-    markerObj._icon.classList.toggle('map-marker-throbbing', markerThrobbing);
-    map.flyTo(marker, Math.max(map.getZoom(), 5));
-  }
+  $effect(() => {
+    if (map && marker) {
+      if (markerObj) markerObj.remove();
+      markerObj = L.marker(marker).addTo(map);
+      markerObj._icon.classList.toggle('map-marker-throbbing', markerThrobbing);
+      map.flyTo(marker, Math.max(map.getZoom(), 5));
+    }
+  });
 </script>
 
-<div class="map" bind:this={mountPoint} />
+<div class="map" bind:this={mountPoint}></div>
 
 <style>
   .map {

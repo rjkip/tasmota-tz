@@ -1,16 +1,20 @@
 <script>
   import { geolocate } from '../nominatim.js';
-  import { debounce } from 'lodash/function.js';
-  import { createEventDispatcher } from 'svelte';
+  import debounce from 'lodash/debounce.js';
   import { onClickOutside } from './actions.js';
   import { reportEventOnce } from '$lib/events.js';
 
-  const dispatch = createEventDispatcher();
+  /**
+   * @typedef {Object} Props
+   * @property {string} [query]
+   * @property {(latLng: { lat: number, lng: number }) => void} [onlocation]
+   */
 
-  export let query = '';
-  let geolocationResults = null,
-    geolocatingQuery = false,
-    geolocatingButton = false;
+  /** @type {Props} */
+  let { query = $bindable(''), onlocation } = $props();
+  let geolocationResults = $state(null),
+    geolocatingQuery = $state(false),
+    geolocatingButton = $state(false);
 
   async function initiateGeolocation() {
     if (query.length < 3) return;
@@ -30,8 +34,7 @@
 
   function onGeolocationResultSelect(location) {
     const { lat, lon } = location;
-    const detail = { latLng: { lat, lng: lon } };
-    dispatch('location', detail);
+    onlocation?.({ lat, lng: lon });
 
     query = location.display_name;
     geolocationResults = null;
@@ -46,8 +49,7 @@
       (position) => {
         const { latitude, longitude } = position.coords;
 
-        const detail = { latLng: { lat: latitude, lng: longitude } };
-        dispatch('location', detail);
+        onlocation?.({ lat: latitude, lng: longitude });
 
         geolocatingButton = false;
       },
@@ -64,22 +66,22 @@
 <div class="search-control">
   <button
     class="geolocate-navigator"
-    on:click={initiateBrowserGeolocation}
+    onclick={initiateBrowserGeolocation}
     class:geolocating={geolocatingButton}>🛰️</button
   >
   <div class="autocomplete" use:onClickOutside={() => (geolocationResults = null)}>
     <input
       type="search"
       bind:value={query}
-      on:focus={initiateGeolocation}
-      on:input={debounce(initiateGeolocation, 500)}
+      onfocus={initiateGeolocation}
+      oninput={debounce(initiateGeolocation, 500)}
       placeholder="Search for a location..."
       class:geolocating={geolocatingQuery}
     />
     {#if geolocationResults}
       <ul class="autocomplete-results">
         {#each geolocationResults.slice(0, 5) as location}
-          <li on:click={() => onGeolocationResultSelect(location)}>
+          <li onclick={() => onGeolocationResultSelect(location)}>
             {location.display_name}
           </li>
         {:else}
