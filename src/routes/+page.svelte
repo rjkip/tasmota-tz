@@ -46,7 +46,7 @@
 
 <footer>
   <p>
-    Created by
+    Other products by
     <a
       href="https://reinier.nz/?utm_source=tasmotatimezone.com&utm_medium=referral&utm_content=footer"
       >reinier.nz</a
