@@ -1,12 +1,11 @@
 <script>
   import Select from 'svelte-select';
   import { countriesAndTimezones } from './timezones.js';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { onMount } from 'svelte';
 
   const usersTimeZone =
     (browser && new Intl.DateTimeFormat('default').resolvedOptions().timeZone) || null;
-
   let timeZones = $state(updatedTimeZones());
   onMount(() => {
     const interval = setInterval(() => {

@@ -1,5 +1,5 @@
 <script>
-  import { reportEventOnce } from '$lib/events.js';
+  import { reportEventOnce } from '#lib/events.js';
   /**
    * @typedef {Object} Props
    * @property {string} [command]

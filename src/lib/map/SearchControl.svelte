@@ -2,7 +2,7 @@
   import { geolocate } from '../nominatim.js';
   import debounce from 'lodash/debounce.js';
   import { onClickOutside } from './actions.js';
-  import { reportEventOnce } from '$lib/events.js';
+  import { reportEventOnce } from '#lib/events.js';
 
   /**
    * @typedef {Object} Props

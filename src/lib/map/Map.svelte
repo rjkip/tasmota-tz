@@ -1,7 +1,7 @@
 <script>
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { onMount } from 'svelte';
-  import { reportEventOnce } from '$lib/events.js';
+  import { reportEventOnce } from '#lib/events.js';
 
   /**
    * @typedef {Object} Props

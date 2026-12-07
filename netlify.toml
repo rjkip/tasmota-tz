@@ -2,7 +2,7 @@
 [build]
   environment = { NODE_VERSION = "26" }
   command = "npx playwright install && npm run test && npm run build"
-  publish = ".netlify/build/"
+  publish = "build"
 [functions]
   directory = ".netlify/functions/"
   node_bundler = "esbuild"

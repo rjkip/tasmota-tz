@@ -1,6 +1,6 @@
 <script>
   import '../app.css';
-  import CommandHelper from '$lib/CommandHelper.svelte';
+  import CommandHelper from '#lib/CommandHelper.svelte';
 
   const products = [
     {
@@ -118,7 +118,10 @@
     background: white;
     color: black;
     font-weight: 400;
-    transition: border-color 150ms, box-shadow 150ms, transform 150ms;
+    transition:
+      border-color 150ms,
+      box-shadow 150ms,
+      transform 150ms;
   }
   .products a:hover {
     border-color: #aaa;
