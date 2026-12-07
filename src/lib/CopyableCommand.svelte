@@ -1,14 +1,17 @@
 <script>
-  import { reportEventOnce } from '$lib/events.js';
-  import { createEventDispatcher } from 'svelte';
+  import { reportEventOnce } from '#lib/events.js';
+  /**
+   * @typedef {Object} Props
+   * @property {string} [command]
+   * @property {boolean} [disabled]
+   * @property {() => void} [oncopied]
+   */
 
-  const dispatch = createEventDispatcher();
-
-  export let command = '',
-    disabled = false;
-  let input,
-    copyAttempted = false,
-    informCommandCopied = false;
+  /** @type {Props} */
+  let { command = '', disabled = false, oncopied } = $props();
+  let input = $state(),
+    copyAttempted = $state(false),
+    informCommandCopied = $state(false);
 
   function copy() {
     copyAttempted = true;
@@ -21,7 +24,7 @@
         informCommandCopied = false;
       }, 3000);
       reportEventOnce('copy');
-      dispatch('copied');
+      oncopied?.();
     });
   }
 </script>
@@ -30,7 +33,7 @@
   <p class="success">✅ Command copied!</p>
 {/if}
 
-<form on:submit|preventDefault>
+<form onsubmit={(event) => event.preventDefault()}>
   <div class="side-by-side">
     <input
       bind:this={input}
@@ -41,13 +44,13 @@
       type="text"
       {disabled}
       value={command}
-      on:focus|once={copy}
+      onfocus={() => copyAttempted || copy()}
       data-testid="copy"
     />
   </div>
   <p>
-    To execute the command, visit your device&rsquo;s <em>Console</em> by visiting its IP address in
-    your browser, and pasting the command.
+    To execute the command, visit your device&rsquo;s <em>Console</em> by visiting its IP address in your
+    browser, and pasting the command.
   </p>
 </form>
 
@@ -70,7 +73,9 @@
     cursor: default;
   }
   .inform-not-copied {
-    transition: background-color 750ms ease, border-color 750ms ease;
+    transition:
+      background-color 750ms ease,
+      border-color 750ms ease;
   }
   .inform-copied {
     border-color: green;

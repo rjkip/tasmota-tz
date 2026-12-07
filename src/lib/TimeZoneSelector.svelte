@@ -1,13 +1,12 @@
 <script>
   import Select from 'svelte-select';
   import { countriesAndTimezones } from './timezones.js';
-  import { browser } from '$app/environment';
+  import { browser } from '$app/env';
   import { onMount } from 'svelte';
 
   const usersTimeZone =
     (browser && new Intl.DateTimeFormat('default').resolvedOptions().timeZone) || null;
-
-  let timeZones = updatedTimeZones();
+  let timeZones = $state(updatedTimeZones());
   onMount(() => {
     const interval = setInterval(() => {
       timeZones = updatedTimeZones();
@@ -40,18 +39,25 @@
     `${option.value}`.toLowerCase().includes(filterText.toLowerCase()) ||
     `${option.group}`.toLowerCase().includes(filterText.toLowerCase());
 
-  export let timeZone, filterByCountryIso;
-  let value = null;
+  let { timeZone = $bindable(), filterByCountryIso } = $props();
+  let value = $state(null);
 
-  $: effectiveTimeZones = filterByCountryIso
-    ? timeZones.filter((tz) => tz.details.countryIso === filterByCountryIso)
-    : timeZones;
+  let effectiveTimeZones = $derived(
+    filterByCountryIso
+      ? timeZones.filter((tz) => tz.details.countryIso === filterByCountryIso)
+      : timeZones,
+  );
 </script>
 
 <Select
   inputAttributes={{ 'data-testid': 'select-timezone' }}
-  bind:justValue={timeZone}
-  bind:value
+  bind:value={
+    () => value,
+    (selected) => {
+      value = selected;
+      timeZone = selected?.value ?? null;
+    }
+  }
   items={effectiveTimeZones}
   groupBy={itemGroupBy}
   {itemFilter}

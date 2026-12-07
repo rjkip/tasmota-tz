@@ -7,7 +7,7 @@ test('index page has expected h1', async ({ page }) => {
   await page.fill('input[type="search"]', 'Amsterdam');
   await page.getByText('Amsterdam').first().click();
   await page.getByTestId('select-timezone').click();
-  await page.getByText(/Europe\/Amsterdam/).click();
+  await page.getByText(/^Europe\/Amsterdam/).click();
 
   // Assert command is constructed and displayed
   await expect(page.getByTestId('copy')).toHaveValue(

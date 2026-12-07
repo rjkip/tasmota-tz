@@ -1,4 +1,4 @@
-/** @type {import('@sveltejs/kit').Handle} */
+/** @type {import('@sveltejs/kit/hooks').Handle} */
 export async function handle({ event, resolve }) {
   if (
     event.url.origin !== 'https://tasmotatimezone.com' &&

@@ -1,30 +1,27 @@
 <script>
   import GeolocatingMap from './map/GeolocatingMap.svelte';
-  import SupportProject from './SupportProject.svelte';
   import TimeZoneCommand from './TimeZoneCommand.svelte';
   import TimeZoneSelector from './TimeZoneSelector.svelte';
 
-  let latLng;
-  let latLngSelectedOnce = false;
-  let countryIso;
-  let selectedTimeZone;
+  let latLng = $state();
+  let latLngSelectedOnce = $state(false);
+  let countryIso = $state();
+  let selectedTimeZone = $state();
 
-  let sectionCommand;
+  let sectionCommand = $state();
 
   function onLocating() {
     latLng = null;
     countryIso = null;
   }
-  function onLocated(event) {
-    latLng = event.detail.latLng;
-    countryIso = event.detail.countryIso;
+  function onLocated(located) {
+    latLng = located.latLng;
+    countryIso = located.countryIso;
 
     latLngSelectedOnce = true;
   }
 
-  let copied = false;
   function onCopy() {
-    copied = true;
     sectionCommand.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 </script>
@@ -32,7 +29,7 @@
 <div class="sections">
   <section class:enabled={true}>
     <h2>📌 Pick the location of your Tasmota device</h2>
-    <GeolocatingMap on:locating={onLocating} on:located={onLocated} tall={!latLngSelectedOnce} />
+    <GeolocatingMap onlocating={onLocating} onlocated={onLocated} tall={!latLngSelectedOnce} />
   </section>
 
   <section class:enabled={latLng}>
@@ -45,15 +42,9 @@
   <section class:enabled={latLng && selectedTimeZone} bind:this={sectionCommand}>
     <h2>🚀 Execute commands on your Tasmota device</h2>
     {#if latLng && selectedTimeZone}
-      <TimeZoneCommand bind:timeZone={selectedTimeZone} {latLng} on:copied={onCopy} />
+      <TimeZoneCommand timeZone={selectedTimeZone} {latLng} oncopied={onCopy} />
     {/if}
   </section>
-
-  {#if copied}
-    <section class="enabled">
-      <SupportProject />
-    </section>
-  {/if}
 </div>
 
 <style>
